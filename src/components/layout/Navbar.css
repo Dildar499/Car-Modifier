@@ -1,0 +1,229 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.nav-top {
+  background: rgba(0, 0, 0, 0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #d5d9e0;
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+}
+.nav-top-inner {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.nav-top-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 600;
+}
+.nav-top-phone:hover {
+  color: var(--color-accent);
+}
+
+.nav-main {
+  padding: 0;
+}
+.nav-inner {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Brand */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 5;
+}
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+}
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  padding-top: 2px;
+}
+.brand-apex {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #fff;
+}
+.brand-sub {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #bfc5cf;
+  margin-top: 5px;
+}
+
+/* Links */
+.nav-links-wrap {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+.nav-link-item {
+  display: inline-block;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #e6e8ec;
+  position: relative;
+  transition: color var(--transition);
+}
+.nav-link-item:hover {
+  color: #fff;
+}
+.nav-link-item.active {
+  color: #fff;
+}
+.nav-link-item::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 5px;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--transition);
+}
+.nav-link-item:hover::after,
+.nav-link-item.active::after {
+  transform: scaleX(1);
+}
+
+.nav-cta {
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+.nav-book-btn {
+  padding: 12px 22px;
+}
+
+.nav-toggle {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  margin-left: auto;
+  position: relative;
+  z-index: 5;
+}
+
+/* Scrolled / solid state */
+.site-header.scrolled,
+.site-header.menu-open {
+  background: rgba(11, 13, 16, 0.96);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: saturate(120%) blur(10px);
+}
+.site-header.scrolled .nav-top,
+.site-header.menu-open .nav-top {
+  background: rgba(0,0,0,0.2);
+}
+
+@media (max-width: 1199px) {
+  .nav-link-item { padding: 10px 9px; font-size: 0.74rem; }
+}
+
+@media (max-width: 991px) {
+  .nav-inner {
+    min-height: 74px;
+  }
+  .nav-links-wrap {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(11, 13, 16, 0.98);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 18px 24px 28px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    display: none;
+    max-height: calc(100vh - 74px);
+    overflow-y: auto;
+  }
+  .nav-links-wrap.open {
+    display: flex;
+  }
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .nav-links li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .nav-link-item {
+    display: block;
+    padding: 14px 0;
+    font-size: 0.82rem;
+  }
+  .nav-link-item::after {
+    left: 0;
+    bottom: 0;
+    right: auto;
+    width: 40px;
+  }
+  .nav-cta {
+    margin-left: 0;
+    padding-top: 8px;
+  }
+  .nav-book-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

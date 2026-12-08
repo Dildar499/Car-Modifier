@@ -1,0 +1,7 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <style>.bg{fill:#c86a3a}.fg{fill:#fff;font-family:Arial Black,Arial,sans-serif;font-size:34px;font-weight:700}</style>
+  </defs>
+  <polygon class="bg" points="10,6 58,6 52,58 4,58"/>
+  <text class="fg" x="18" y="43">A</text>
+</svg>

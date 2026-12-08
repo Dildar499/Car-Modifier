@@ -1,0 +1,97 @@
+.offers-featured {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 56px;
+  background: #111;
+}
+.offers-featured-media {
+  position: absolute;
+  inset: 0;
+}
+.offers-featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.55) brightness(0.7);
+}
+.offers-featured-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11,13,16,0.9) 0%, rgba(11,13,16,0.55) 55%, rgba(11,13,16,0.2) 100%);
+}
+.offers-featured-content {
+  position: relative;
+  z-index: 2;
+  padding: 48px;
+  max-width: 680px;
+  color: #fff;
+}
+.offers-featured-title {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  margin-bottom: 16px;
+  color: #fff;
+}
+.offers-featured-desc {
+  color: #d5d9e0;
+  line-height: 1.85;
+  font-size: 1.02rem;
+  margin-bottom: 24px;
+  max-width: 560px;
+}
+.offers-featured-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.offers-featured-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+.offers-featured-pill svg { color: var(--color-accent); }
+
+.offer-terms {
+  padding: 16px 18px;
+  background: #f8f9fb;
+  border: 1px solid var(--color-line-dark);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  margin-top: -10px;
+}
+.offer-terms-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  margin-bottom: 8px;
+}
+.offer-terms ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #666b75;
+  font-size: 0.76rem;
+  line-height: 1.7;
+}
+.offer-terms li { margin-bottom: 4px; }
+
+@media (max-width: 767px) {
+  .offers-featured { min-height: 360px; }
+  .offers-featured-content { padding: 28px; }
+  .offers-featured-overlay {
+    background: linear-gradient(180deg, rgba(11,13,16,0.45) 0%, rgba(11,13,16,0.86) 100%);
+  }
+}

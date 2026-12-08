@@ -1,0 +1,37 @@
+.recs-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.recs-sort {
+  min-width: 220px;
+  margin-top: 10px;
+}
+.recs-sort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-ink-muted);
+  margin-bottom: 8px;
+}
+.recs-sort-select {
+  padding: 12px 14px;
+  min-height: 46px;
+}
+.recs-note {
+  padding: 16px 18px;
+  background: #fbf7f4;
+  border-left: 3px solid var(--color-accent);
+  color: #5a4a42;
+  font-size: 0.88rem;
+  line-height: 1.75;
+  margin-bottom: 28px;
+  border-radius: 0 6px 6px 0;
+}
+.recs-note strong { color: var(--color-ink); }

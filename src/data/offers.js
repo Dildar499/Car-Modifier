@@ -1,0 +1,127 @@
+﻿import { carImages } from './carImages';
+
+export const offers = [
+  {
+    id: 'eid-special',
+    title: 'Eid Special Makeover',
+    event: 'Eid',
+    discount: 15,
+    badge: 'Seasonal',
+    image: carImages.civicExterior,
+    imageAlt: 'Honda Civic exterior makeover offer',
+    description:
+      'Celebrate Eid with a fresh new look. Get 15% off selected exterior styling and detailing packages for cars like Honda Civic and City.',
+    eligible: ['Body kits', 'Vinyl wraps', 'Alloy wheels', 'Detailing'],
+    validFrom: '2026-03-01',
+    validTo: '2026-04-15',
+    terms: [
+      'Discount applies to selected services only.',
+      'Cannot be combined with other promotions.',
+      'Booking required in advance to secure slot.',
+      'Final price depends on vehicle condition and parts.',
+    ],
+    featured: true,
+  },
+  {
+    id: 'new-year-deal',
+    title: 'New Year, New Drive',
+    event: 'New Year',
+    discount: 20,
+    badge: 'Limited Time',
+    image: carImages.corollaExterior,
+    imageAlt: 'Toyota Corolla with performance and lighting upgrade offer',
+    description:
+      'Start the year bold. Enjoy 20% off performance and lighting upgrades for everyday favorites like Toyota Corolla and Yaris.',
+    eligible: ['LED lighting', 'Performance exhaust', 'Suspension upgrades'],
+    validFrom: '2025-12-20',
+    validTo: '2026-01-15',
+    terms: [
+      'Valid on selected performance and lighting packages.',
+      'Subject to parts availability.',
+      'Appointment confirmation required.',
+    ],
+    featured: true,
+  },
+  {
+    id: 'summer-care',
+    title: 'Summer Car Care Package',
+    event: 'Summer',
+    discount: 10,
+    badge: 'Hot Deal',
+    image: carImages.pradoExterior,
+    imageAlt: 'Toyota Prado summer car care package',
+    description:
+      'Beat the heat with protective care. Save 10% on ceramic coating, tinting, and interior protection for SUVs like Toyota Prado and BR-V.',
+    eligible: ['Ceramic coating', 'Window tinting', 'Interior detailing', 'PPF'],
+    validFrom: '2026-05-01',
+    validTo: '2026-08-31',
+    terms: [
+      'Package pricing varies by vehicle size.',
+      'Paint correction quoted separately if required.',
+      'Offer valid on bookings within campaign period.',
+    ],
+    featured: true,
+  },
+  {
+    id: 'independence-day',
+    title: 'Independence Day Offer',
+    event: 'Independence Day',
+    discount: 14,
+    badge: 'Special',
+    image: carImages.swiftExterior,
+    imageAlt: 'Suzuki Swift Independence Day styling offer',
+    description:
+      'Celebrate freedom with style. Flat 14% off wraps, detailing, and cosmetic upgrades for Suzuki Swift and other hatchbacks.',
+    eligible: ['Vinyl wraps', 'Paint protection film', 'Detailing', 'Alloy wheels'],
+    validFrom: '2026-08-01',
+    validTo: '2026-08-20',
+    terms: [
+      'Applies to cosmetic services listed above.',
+      'Limited slots available during campaign.',
+      'Cannot be combined with other offers.',
+    ],
+    featured: false,
+  },
+  {
+    id: 'christmas-deal',
+    title: 'Christmas Comfort & Tech',
+    event: 'Christmas',
+    discount: 12,
+    badge: 'Festive',
+    image: carImages.interiorDark,
+    imageAlt: 'Car interior with leather seats and infotainment upgrade offer',
+    description:
+      'Gift your car an upgrade. 12% off interior comfort and tech installations for Honda City, Corolla, and more.',
+    eligible: ['Leather seats', 'Infotainment systems', 'Ambient lighting', 'Sound systems'],
+    validFrom: '2026-12-10',
+    validTo: '2026-12-31',
+    terms: [
+      'Valid for interior and tech services only.',
+      'Product warranties per manufacturer terms.',
+      'Advance booking recommended.',
+    ],
+    featured: false,
+  },
+  {
+    id: 'diwali-special',
+    title: 'Diwali Shine Special',
+    event: 'Diwali',
+    discount: 10,
+    badge: 'Festive',
+    image: carImages.altoExterior,
+    imageAlt: 'Suzuki Alto detailing and shine offer',
+    description:
+      'Make your car shine this Diwali with 10% off detailing, coating, and lighting packages for affordable daily cars like Suzuki Alto and Mehran.',
+    eligible: ['Ceramic coating', 'Detailing', 'LED lighting', 'Polishing'],
+    validFrom: '2026-10-20',
+    validTo: '2026-11-10',
+    terms: [
+      'Offer applies to care and lighting packages.',
+      'Inspection may be required before coating.',
+      'Subject to availability.',
+    ],
+    featured: false,
+  },
+];
+
+export const getFeaturedOffers = () => offers.filter((o) => o.featured);

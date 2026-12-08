@@ -1,0 +1,67 @@
+.rec-card { display: flex; flex-direction: column; }
+.rec-card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #1a1e25;
+}
+.rec-card:hover .rec-card-media .img-cover { transform: scale(1.05); }
+.rec-card-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+}
+.rec-card-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.rec-card-category {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 8px;
+}
+.rec-card-title { font-size: 1.25rem; margin: 0; line-height: 1.2; }
+.rec-card-benefits {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rec-card-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: #4a4f59;
+  line-height: 1.5;
+}
+.rec-benefit-icon { color: var(--color-accent); flex-shrink: 0; margin-top: 2px; }
+.rec-card-meta {
+  padding-top: 14px;
+  border-top: 1px solid var(--color-line-dark);
+  margin-top: auto;
+}
+.rec-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.rec-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  background: #f6f7f9;
+  padding: 7px 10px;
+  border-radius: 4px;
+}
+.rec-card-suitability {
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+.rec-suit-label { font-weight: 700; color: var(--color-ink); }

@@ -1,0 +1,96 @@
+.service-card {
+  display: flex;
+  flex-direction: column;
+}
+.service-card-media {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #1a1e25;
+}
+.service-card:hover .service-card-media .img-cover {
+  transform: scale(1.05);
+}
+.service-card-category {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  padding: 7px 12px;
+  background: rgba(11, 13, 16, 0.72);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(4px);
+}
+.service-card-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 1;
+}
+.service-card-title {
+  font-size: 1.35rem;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.service-card-title a:hover {
+  color: var(--color-accent);
+}
+.service-card-desc {
+  color: var(--color-ink-muted);
+  font-size: 0.93rem;
+  line-height: 1.75;
+  margin: 0;
+}
+.service-card-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-line-dark);
+  margin-top: auto;
+}
+.service-card-duration {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding-top: 4px;
+}
+.service-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.service-card-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-left: auto;
+}
+.service-card-book:hover {
+  color: var(--color-accent-hover);
+  gap: 10px;
+}
+@media (max-width: 575px) {
+  .service-card-actions { flex-direction: column; align-items: stretch; }
+  .service-card-btn { justify-content: center; }
+  .service-card-book { margin-left: 0; justify-content: center; }
+}
