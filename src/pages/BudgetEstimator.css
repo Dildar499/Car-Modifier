@@ -100,7 +100,7 @@
 .estimator-item:last-child { border-bottom: none; padding-bottom: 0; }
 .estimator-item:first-of-type { padding-top: 0; }
 .estimator-item-info { flex: 1; min-width: 0; }
-.estimator-item-name { font-weight: 700; color: var(--color-ink); margin-bottom: 4px; line-height: 1.4; font-size: 1rem; }
+.estimator-item-name { font-weight: 700; color: var(--color-ink); margin-bottom: 4px; line-height: 1.4; font-size: 1rem; overflow-wrap: break-word; }
 .estimator-item-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--color-ink-muted); margin: 0; line-height: 1.6; }
 
 .estimator-item-controls {
@@ -199,8 +199,8 @@
   font-size: 0.92rem;
   color: #d5d9e0;
 }
-.estimator-summary-row span { min-width: 0; }
-.estimator-summary-row strong { color: #fff; text-align: right; white-space: nowrap; }
+.estimator-summary-row span { min-width: 0; overflow-wrap: break-word; }
+.estimator-summary-row strong { color: #fff; text-align: right; white-space: nowrap; flex-shrink: 0; }
 .estimator-summary-row.total {
   padding-top: 16px;
   margin-top: 4px;
@@ -235,12 +235,17 @@
   margin: 18px 0 0;
 }
 
+@media (max-width: 1199px) {
+  .estimator-summary { padding: 26px; }
+}
+
 @media (max-width: 991px) {
-  .estimator-summary { position: static; }
+  .estimator-summary { position: static; top: auto; }
 }
 
 @media (max-width: 767px) {
   .estimator-panel { padding: 22px; }
+  .estimator-block { padding: 20px 0; }
   .estimator-item {
     flex-direction: column;
     align-items: stretch;
@@ -248,29 +253,42 @@
   .estimator-item-controls {
     width: 100%;
     margin-left: 0;
-    justify-content: space-between;
+    justify-content: flex-start;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 10px 14px;
   }
   .estimator-item-total {
     min-width: 0;
     text-align: left;
     margin-left: auto;
   }
+  .estimator-summary-total { font-size: clamp(1.9rem, 8vw, 2.5rem); }
 }
 
-@media (max-width: 479px) {
+@media (max-width: 575px) {
   .estimator-panel { padding: 18px; }
   .estimator-summary { padding: 22px; }
-  .estimator-block-title { font-size: 1rem; }
+  .estimator-block-title { font-size: 1rem; gap: 10px; }
+  .estimator-block-head { gap: 10px; }
+  .estimator-reset { width: 100%; justify-content: flex-start; }
   .estimator-item-controls {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: "qty remove" "total total";
     align-items: center;
+    gap: 10px;
   }
   .estimator-qty-label { grid-area: qty; }
   .estimator-remove { grid-area: remove; justify-self: end; }
-  .estimator-item-total { grid-area: total; margin-left: 0; text-align: left; }
-  .estimator-summary-row { font-size: 0.88rem; }
+  .estimator-item-total { grid-area: total; margin-left: 0; text-align: left; font-size: 0.98rem; }
+  .estimator-summary-row { font-size: 0.88rem; gap: 12px; }
+  .estimator-summary-row strong { white-space: normal; }
+  .estimator-hint { padding: 12px 14px; }
+}
+
+@media (max-width: 399px) {
+  .estimator-panel { padding: 16px; }
+  .estimator-summary { padding: 18px; }
+  .estimator-qty { width: 64px; min-width: 64px; }
+  .estimator-empty { padding: 28px 14px; }
 }

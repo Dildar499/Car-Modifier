@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap');
 @import './variables.css';
 
 *,
@@ -456,3 +456,8 @@ h4 { font-size: 1.15rem; }
     background: linear-gradient(180deg, rgba(11,13,16,0.72) 0%, rgba(11,13,16,0.88) 100%);
   }
 }
+@media (max-width: 479px) {
+  .filter-bar { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
+  .filter-btn { white-space: nowrap; flex: 0 0 auto; }
+}
+

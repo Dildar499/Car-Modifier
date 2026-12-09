@@ -18,10 +18,14 @@ app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
 app.use(helmet());
+
 const allowedOrigins = [
   'http://localhost:5173',
+  'https://car-modifier-teal.vercel.app',
   'https://car-modifier.webtech754.workers.dev',
-];
+  process.env.CLIENT_URL,
+].filter(Boolean);
+
 app.use(
   cors({
     origin: allowedOrigins,
