@@ -18,9 +18,13 @@ app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
 app.use(helmet());
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://car-modifier.webtech754.workers.dev',
+];
 app.use(
   cors({
-    origin: env.clientUrl,
+    origin: allowedOrigins,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
