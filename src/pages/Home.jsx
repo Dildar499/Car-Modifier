@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+﻿import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronRight, Shield } from 'lucide-react';
 import HeroSection from '../components/home/HeroSection';
@@ -20,12 +20,43 @@ import { resolveImageUrl } from '../utils/image';
 import { carImages } from '../data/carImages';
 import './Home.css';
 
+const parseStatValue = (rawValue) => {
+  const value = String(rawValue ?? '');
+  const match = value.match(/-?[\d,]+(?:\.\d+)?/);
+  if (!match) {
+    return { prefix: value, suffix: '', number: 0, decimals: 0, hasCommas: false };
+  }
+
+  const numericText = match[0];
+  const number = Number(numericText.replace(/,/g, '')) || 0;
+  const decimals = numericText.includes('.') ? (numericText.split('.')[1]?.length || 0) : 0;
+
+  return {
+    prefix: value.slice(0, match.index),
+    suffix: value.slice((match.index || 0) + numericText.length),
+    number,
+    decimals,
+    hasCommas: numericText.includes(','),
+  };
+};
+
+const formatStatValue = (number, meta) => {
+  const safe = Number.isFinite(number) ? number : 0;
+  const fixed = meta.decimals > 0 ? safe.toFixed(meta.decimals) : String(Math.round(safe));
+  const [intPart, decimalPart] = fixed.split('.');
+  const withCommas = meta.hasCommas ? intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : intPart;
+  return meta.prefix + (decimalPart ? withCommas + '.' + decimalPart : withCommas) + meta.suffix;
+};
+
 export default function Home() {
   const [featuredServices, setFeaturedServices] = useState([]);
   const [popularUpgrades, setPopularUpgrades] = useState([]);
   const [featuredOffers, setFeaturedOffers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const statsRef = useRef(null);
+  const hasAnimatedStatsRef = useRef(false);
+  const [counts, setCounts] = useState(() => COMPANY.stats.map(() => 0));
 
   const load = async () => {
     setLoading(true);
@@ -51,19 +82,75 @@ export default function Home() {
 
   useEffect(() => { load(); }, []);
 
+  useEffect(() => {
+    const section = statsRef.current;
+    if (!section || hasAnimatedStatsRef.current) return undefined;
+
+    const metas = COMPANY.stats.map((stat) => parseStatValue(stat.value));
+    let rafId = 0;
+
+    const animateCounts = () => {
+      if (hasAnimatedStatsRef.current) return;
+      hasAnimatedStatsRef.current = true;
+      const duration = 2000;
+      const start = performance.now();
+
+      const tick = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+        setCounts(metas.map((meta) => meta.number * eased));
+        if (progress < 1) {
+          rafId = window.requestAnimationFrame(tick);
+        } else {
+          setCounts(metas.map((meta) => meta.number));
+        }
+      };
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      animateCounts();
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible) {
+          animateCounts();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <>
       <HeroSection />
 
-      <section className="stats-strip">
+      <section className="stats-strip" ref={statsRef}>
         <div className="container-custom">
           <div className="stats-strip-inner">
-            {COMPANY.stats.map((stat) => (
-              <div className="stats-strip-item" key={stat.label}>
-                <span className="stats-strip-value">{stat.value}</span>
-                <span className="stats-strip-label">{stat.label}</span>
-              </div>
-            ))}
+            {COMPANY.stats.map((stat, index) => {
+              const meta = parseStatValue(stat.value);
+              return (
+                <div className="stats-strip-item" key={stat.label}>
+                  <span className="stats-strip-value">
+                    {formatStatValue(counts[index] ?? meta.number, meta)}
+                  </span>
+                  <span className="stats-strip-label">{stat.label}</span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

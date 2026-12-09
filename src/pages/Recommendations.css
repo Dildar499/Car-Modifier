@@ -8,7 +8,8 @@
 .recs-sort {
   min-width: 220px;
   margin-top: 10px;
-  flex: 0 0 auto;
+  margin-bottom: 10px;
+  flex: 0 0 auto
 }
 .recs-sort-label {
   display: inline-flex;

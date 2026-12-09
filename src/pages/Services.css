@@ -9,6 +9,7 @@
   position: relative;
   width: min(100%, 360px);
   margin-top: 10px;
+  margin-bottom:10px;
 }
 .services-search-icon {
   position: absolute;
