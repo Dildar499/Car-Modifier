@@ -35,8 +35,8 @@ export default function AdminLayout() {
               <span className="admin-brand-sub">Autoworks Dashboard</span>
             </span>
           </Link>
-          <div className="d-flex align-items-center gap-3 flex-wrap">
-            <span className="admin-muted" style={{ color: 'rgba(255,255,255,0.72)' }}>
+          <div className="admin-topbar-actions d-flex align-items-center gap-3 flex-wrap">
+            <span className="admin-muted admin-topbar-email" style={{ color: 'rgba(255,255,255,0.72)' }}>
               {admin?.email || 'Admin'}
             </span>
             <Link to="/" className="btn-brand btn-brand-outline-light btn-sm-brand">View Site</Link>
