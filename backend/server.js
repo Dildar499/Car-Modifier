@@ -26,9 +26,17 @@ const allowedOrigins = [
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
+const vercelPreview = /^https:\/\/car-modifier-[a-z0-9-]+-dildar-hussain\.vercel\.app$/;
+
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      // origin undefined = Postman/curl/server-to-server requests
+      if (!origin || allowedOrigins.includes(origin) || vercelPreview.test(origin)) {
+        return callback(null, true);
+      }
+      return callback(null, false);
+    },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
